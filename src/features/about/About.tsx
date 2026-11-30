@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Heart } from 'lucide-react'
+import { Heart, Palette } from 'lucide-react'
 import { about } from '../../data/about'
 import { Section } from '../../components/Section'
 import { SectionHeading } from '../../components/SectionHeading'
@@ -41,7 +41,18 @@ export function About() {
 
   return <Section id="about" labelledBy="about-title" className="red-block">
     <div className="grid items-center gap-[var(--layout-gap)] lg:grid-cols-2">
-      <div data-reveal><SectionHeading icon={Heart} id="about-title" eyebrow="01 — The introduction" title="About me" /><p className="max-w-lg text-sm leading-7 md:text-base">{about.objective}</p><p className="mt-7 mb-3 font-heading text-2xl italic">My focus</p><div className="flex flex-wrap gap-2"><Tag>Web development</Tag><Tag>Databases</Tag><Tag>Front-End</Tag></div></div>
+      <div data-reveal><SectionHeading icon={Heart} id="about-title" eyebrow="01 — The introduction" title="About me" /><p className="max-w-lg text-sm leading-7 md:text-base">{about.objective}</p><p className="mt-7 mb-3 font-heading text-2xl italic">My focus</p><div className="flex flex-wrap gap-2"><Tag>Web development</Tag><Tag>Databases</Tag><Tag>Front-End</Tag></div>
+        {/* TODO: Replace placeholder artwork with a custom illustration or preview from AlyArt Gallery */}
+        <div className="art-touch-card mt-5 flex max-w-lg items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-line bg-surface text-accent" aria-hidden="true">
+            <Palette className="size-5" />
+          </span>
+          <div className="min-w-0">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-accent">AlyArt Gallery</p>
+            <p className="text-xs leading-relaxed opacity-90">Outside of code, I explore digital illustration &amp; visual storytelling—blending art with clean UI craft.</p>
+          </div>
+        </div>
+      </div>
       <div
         className="portrait-mosaic"
         style={{ touchAction: 'pan-y' }}

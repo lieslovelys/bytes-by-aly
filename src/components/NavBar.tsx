@@ -16,7 +16,7 @@ export function NavBar() {
       <a href="#contact" className="button shrink-0 rounded-full sm:px-5 sm:text-sm">Let’s connect <ArrowUpRight aria-hidden="true" className="size-4" /></a>
     </div>
     </header>
-    <nav aria-label="Sections" className="section-dock fixed left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 rounded-full border p-1 backdrop-blur-lg sm:w-[calc(100%-2rem)] sm:p-1.5">
+    <nav aria-label="Sections" className="section-dock fixed left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-[25rem] -translate-x-1/2 rounded-full border p-1 backdrop-blur-lg">
       <ul className="relative grid grid-cols-5 gap-0">
         {activeIndex !== -1 && (
           <li
@@ -27,7 +27,7 @@ export function NavBar() {
         )}
         {navItems.map((item, index) => {
           const DockIcon = dockIcons[index]
-          return <li key={item.id} className="min-w-0"><a href={item.href} aria-label={item.label} aria-current={activeId === item.id ? 'location' : undefined} className="dock-link flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-full px-1 py-2 text-[10px] font-medium sm:flex-row sm:gap-2 sm:py-3 sm:text-sm">{DockIcon && <DockIcon aria-hidden="true" focusable="false" className="size-4.5 shrink-0 sm:size-5" strokeWidth={1.75} />}<span className="truncate">{item.label}</span></a></li>
+          return <li key={item.id} className="min-w-0"><a href={item.href} aria-label={item.label} aria-current={activeId === item.id ? 'location' : undefined} className="dock-link flex min-h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[10px] leading-tight font-medium sm:text-[10.5px]">{DockIcon && <DockIcon aria-hidden="true" focusable="false" className="size-5 shrink-0" strokeWidth={1.75} />}<span className="truncate">{item.label}</span></a></li>
         })}
       </ul>
     </nav>

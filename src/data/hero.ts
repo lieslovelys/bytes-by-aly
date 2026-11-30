@@ -23,3 +23,12 @@ export const hero: HeroContent = {
   ],
   currently: academicAchievement,
 }
+
+// TODO: Update marquee items to match your latest resume
+export const marqueeItems: readonly string[] = [
+  'Clean Code',
+  'Thoughtful Design',
+  'Real-World Systems',
+  'Always Learning',
+  'Open to Entry-Level Roles',
+]

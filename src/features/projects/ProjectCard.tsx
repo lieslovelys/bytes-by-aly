@@ -9,6 +9,7 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
   const featured = project.featured === true
   const year = yearOf(project)
   const award = project.award ?? (slugOf(project) === 'urstamp' ? academicAchievement : undefined)
+  const hasScreenshots = Boolean(project.imageUrl || project.images?.length)
   const cardRef = useRef<HTMLElement>(null)
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
@@ -55,7 +56,23 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
         </div>
         <div className="project-footer">
         <ul className="project-stack" aria-label="Technology stack">{project.stack.slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}{project.stack.length > 4 && <li aria-label={`${project.stack.length - 4} more technologies in details`}>+{project.stack.length - 4}</li>}</ul>
-        <span className="project-details" aria-hidden="true">View details <ArrowUpRight className="size-4" /></span>
+        {project.links.length > 0 && (
+          <div className="project-card-actions">
+            {project.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`project-action-btn ${link.kind === 'demo' ? 'project-action-btn-primary' : ''}`}
+              >
+                <span>{link.kind === 'demo' ? 'Live Demo' : link.label}</span>
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        )}
+        <span className="project-details" aria-hidden="true">{hasScreenshots ? 'View details & screenshots' : 'View details'} <ArrowUpRight className="size-4" /></span>
         </div>
       </div>
     </article>

@@ -36,7 +36,7 @@ export function Contact() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-5">
+        <div className="relative z-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-5">
           <article aria-label="Contact form" className="panel lg:col-span-3">
             <h3 className="mb-6 text-2xl font-semibold">Send a note</h3>
             <ContactForm />

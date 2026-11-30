@@ -1,23 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#500807"/>
-  <g fill="#f2efd5">
-    <rect x="20" y="9" width="7" height="7" rx="1.4"/>
-    <rect x="28.5" y="9" width="7" height="7" rx="1.4"/>
-    <rect x="11.5" y="17.5" width="7" height="7" rx="1.4"/>
-    <rect x="20" y="17.5" width="7" height="7" rx="1.4"/>
-    <rect x="37" y="17.5" width="7" height="7" rx="1.4"/>
-    <rect x="45.5" y="17.5" width="7" height="7" rx="1.4"/>
-    <rect x="11.5" y="26" width="7" height="7" rx="1.4"/>
-    <rect x="45.5" y="26" width="7" height="7" rx="1.4"/>
-    <rect x="11.5" y="34.5" width="7" height="7" rx="1.4"/>
-    <rect x="20" y="34.5" width="7" height="7" rx="1.4"/>
-    <rect x="28.5" y="34.5" width="7" height="7" rx="1.4"/>
-    <rect x="37" y="34.5" width="7" height="7" rx="1.4"/>
-    <rect x="45.5" y="34.5" width="7" height="7" rx="1.4"/>
-    <rect x="11.5" y="43" width="7" height="7" rx="1.4"/>
-    <rect x="45.5" y="43" width="7" height="7" rx="1.4"/>
-    <rect x="11.5" y="51.5" width="7" height="7" rx="1.4"/>
-    <rect x="45.5" y="51.5" width="7" height="7" rx="1.4"/>
+  <defs>
+    <radialGradient id="fav-bg" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#162b6c"/>
+      <stop offset="100%" stop-color="#07102a"/>
+    </radialGradient>
+    <linearGradient id="fav-petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7ebd2"/>
+      <stop offset="55%" stop-color="#d9b66f"/>
+      <stop offset="100%" stop-color="#9c7832"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="url(#fav-bg)" stroke="#d9b66f" stroke-opacity="0.55" stroke-width="2.5"/>
+  <!-- Code brackets (< >) -->
+  <path d="M16.5 21.5 L8.5 32 L16.5 42.5" fill="none" stroke="#d9b66f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47.5 21.5 L55.5 32 L47.5 42.5" fill="none" stroke="#d9b66f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 6-petal gold lily -->
+  <g transform="translate(32 32)">
+    <path d="M0 0 C-5.2 -5.8 -5.2 -13.5 0 -19.5 C5.2 -13.5 5.2 -5.8 0 0 Z" fill="url(#fav-petal)" transform="rotate(0)"/>
+    <path d="M0 0 C-5.2 -5.8 -5.2 -13.5 0 -19.5 C5.2 -13.5 5.2 -5.8 0 0 Z" fill="url(#fav-petal)" transform="rotate(60)"/>
+    <path d="M0 0 C-5.2 -5.8 -5.2 -13.5 0 -19.5 C5.2 -13.5 5.2 -5.8 0 0 Z" fill="url(#fav-petal)" transform="rotate(120)"/>
+    <path d="M0 0 C-5.2 -5.8 -5.2 -13.5 0 -19.5 C5.2 -13.5 5.2 -5.8 0 0 Z" fill="url(#fav-petal)" transform="rotate(180)"/>
+    <path d="M0 0 C-5.2 -5.8 -5.2 -13.5 0 -19.5 C5.2 -13.5 5.2 -5.8 0 0 Z" fill="url(#fav-petal)" transform="rotate(240)"/>
+    <path d="M0 0 C-5.2 -5.8 -5.2 -13.5 0 -19.5 C5.2 -13.5 5.2 -5.8 0 0 Z" fill="url(#fav-petal)" transform="rotate(300)"/>
+    <!-- Navy ring & crisp white 4-point star center -->
+    <circle r="4.6" fill="#07102a"/>
+    <path d="M0 -5.6 L1.3 -1.3 L5.6 0 L1.3 1.3 L0 5.6 L-1.3 1.3 L-5.6 0 L-1.3 -1.3 Z" fill="#ffffff"/>
   </g>
-  <rect x="37" y="9" width="7" height="7" rx="1.4" fill="#d9947f"/>
 </svg>
