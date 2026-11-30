@@ -19,7 +19,7 @@ export function Section({
       aria-labelledby={labelledBy}
       className={`section ${className}`}
     >
-      {id !== 'about' && id !== 'contact' && <div className="bg-art bg-art-section" aria-hidden="true"><span className="bg-grid" /><span className="bg-glow bg-glow-right" /></div>}
+      {id !== 'about' && id !== 'contact' && <div className="bg-art bg-art-section" aria-hidden="true"><span className="bg-glow bg-glow-right" /></div>}
       <div className="shell">{children}</div>
     </section>
   )
