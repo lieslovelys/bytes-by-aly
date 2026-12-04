@@ -1,4 +1,6 @@
+import { useCallback, useState } from 'react'
 import { Footer } from './components/Footer'
+import { LoadingScreen } from './components/LoadingScreen'
 import { MarqueeStrip } from './components/MarqueeStrip'
 import { NavBar } from './components/NavBar'
 import { Starfield } from './components/Starfield'
@@ -11,9 +13,13 @@ import { Skills } from './features/skills/Skills'
 import { useReveal } from './hooks/useReveal'
 
 function App() {
+  const [loading, setLoading] = useState(true)
+  const completeLoading = useCallback(() => setLoading(false), [])
   useReveal()
   return (
-    <div className="page-layout">
+    <>
+    {loading && <LoadingScreen onComplete={completeLoading} />}
+    <div className="page-layout" inert={loading} aria-hidden={loading ? true : undefined}>
       <div id="scroll-progress" className="scroll-progress" aria-hidden="true" />
       <div id="cursor-glow" className="cursor-glow" aria-hidden="true" />
       <div className="bg-grain" aria-hidden="true" />
@@ -39,6 +45,7 @@ function App() {
 
       <Footer />
     </div>
+    </>
   )
 }
 

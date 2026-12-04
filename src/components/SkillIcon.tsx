@@ -5,6 +5,13 @@ import {
   Brain,
   Bug,
   Code2,
+  Cloud,
+  Database,
+  Fingerprint,
+  Flame,
+  HardDrive,
+  Hexagon,
+  Layers,
   FolderKanban,
   Monitor,
   Network,
@@ -25,6 +32,38 @@ export const SkillIcon: FC<SkillIconProps> = ({ name, className = 'size-4 shrink
   }
 
   switch (name) {
+    case 'TypeScript':
+      return (
+        <svg {...shared} viewBox="0 0 24 24">
+          <rect width="24" height="24" rx="3" fill="#3178C6" />
+          <path fill="#FFFFFF" d="M3 10h10v2H9v9H7v-9H3zm12 7c.7 1.4 3 2.2 3.6.7.7-1.8-4.6-1.4-4.6-4.7 0-3.9 6-4.1 7-.8l-2 .9c-.6-1.6-2.8-1.4-2.8-.1 0 1.5 4.8 1.5 4.8 4.6 0 4.3-6.2 4.6-7.8.5z" />
+        </svg>
+      )
+    case 'PHP':
+      return (
+        <svg {...shared} viewBox="0 0 24 24">
+          <ellipse cx="12" cy="12" rx="12" ry="7" fill="#777BB4" />
+          <text x="12" y="15" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontStyle="italic" fontSize="10" fill="#FFFFFF">php</text>
+        </svg>
+      )
+    case 'Cloudflare Workers':
+      return <Cloud className={`${className} text-[#F6821F]`} aria-hidden="true" />
+    case 'D1 (SQLite)':
+      return <Database className={`${className} text-[#38BDF8]`} aria-hidden="true" />
+    case 'Drizzle ORM':
+      return <Layers className={`${className} text-[#C5F74F]`} aria-hidden="true" />
+    case 'Cloudflare R2':
+      return <HardDrive className={`${className} text-[#F6821F]`} aria-hidden="true" />
+    case 'Hono':
+      return <Flame className={`${className} text-[#FF6B35]`} aria-hidden="true" />
+    case 'Biometric Device':
+      return <Fingerprint className={`${className} text-[#A3D5B2]`} aria-hidden="true" />
+    case 'Solidity':
+      return <Layers className={`${className} text-[#A8ACCE]`} aria-hidden="true" />
+    case 'BNB Smart Chain':
+      return <Hexagon className={`${className} text-[#F0B90B]`} aria-hidden="true" />
+    case 'Web3 / IPFS':
+      return <Network className={`${className} text-[#65C2CB]`} aria-hidden="true" />
     case 'JavaScript':
       return (
         <svg {...shared} viewBox="0 0 24 24">

@@ -7,14 +7,12 @@ export interface HeroFact {
 
 export interface HeroContent {
   greeting: string
-  availability: string
   facts: HeroFact[]
   currently: string
 }
 
 export const hero: HeroContent = {
   greeting: "Hello, I'm",
-  availability: 'Open to entry-level Web Developer roles',
   facts: [
     { label: 'Based in', value: 'Angono, Rizal, Philippines' },
     { label: 'Program', value: 'BS Computer Engineering' },

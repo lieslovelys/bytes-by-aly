@@ -3,6 +3,7 @@ import { ArrowUpRight, Award } from 'lucide-react'
 import type { Project } from '../../data/projects'
 import { academicAchievement } from '../../data/achievements'
 import { categoryOf, iconOf, slugOf, titleOf, yearOf } from './showcase'
+import { ProjectTechnologies } from './ProjectTechnologies'
 
 interface ProjectCardProps { project: Project; index: number; onOpen: (id: string, trigger: HTMLElement) => void }
 export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
@@ -55,7 +56,7 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
         <p id={`project-summary-${index}`} className={`${featured ? 'featured-description' : 'line-clamp-3'} text-sm leading-relaxed text-muted`}>{project.description}</p>
         </div>
         <div className="project-footer">
-        <ul className="project-stack" aria-label="Technology stack">{project.stack.slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}{project.stack.length > 4 && <li aria-label={`${project.stack.length - 4} more technologies in details`}>+{project.stack.length - 4}</li>}</ul>
+        <ProjectTechnologies stack={project.stack} />
         {project.links.length > 0 && (
           <div className="project-card-actions">
             {project.links.map((link) => (
