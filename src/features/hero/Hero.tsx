@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import { Award } from 'lucide-react'
 import { CodedFlower } from '../../components/CodedFlower'
 import { achievementsList } from '../../data/achievements'
-import { hero } from '../../data/hero'
 import { site } from '../../data/site'
 
 export function Hero() {
@@ -41,10 +40,6 @@ export function Hero() {
                 Download Resume
               </a>
             </div>
-            <p className="availability-pill">
-              <span className="status-dot" aria-hidden="true" />
-              {hero.availability}
-            </p>
           </div>
 
           <div ref={profileRef} className="hero-profile">

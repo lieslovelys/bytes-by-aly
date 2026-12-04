@@ -1,5 +1,4 @@
 import { site } from '../../data/site'
-import { hero } from '../../data/hero'
 import { contact, contactEmail, emailComposeUrl } from '../../data/contact'
 import { ExternalLink, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { ContactForm } from './ContactForm'
@@ -28,7 +27,6 @@ export function Contact() {
             eyebrow="05 — Contact"
             title="Let's build something useful."
           />
-          <p className="availability-pill"><span className="status-dot" aria-hidden="true" />{hero.availability}</p>
           <p className="mt-3 max-w-prose text-sm leading-7 text-muted md:text-base">
             I'm currently looking for an entry-level Web Developer role. If
             you have an opportunity, a project in mind, or just want to say

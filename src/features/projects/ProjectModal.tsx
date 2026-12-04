@@ -1,8 +1,9 @@
-import { createElement, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createElement, useEffect, useLayoutEffect, useRef } from 'react'
 import { ArrowUpRight, Award, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import type { Project } from '../../data/projects'
-import { Tag } from '../../components/Tag'
+import { ProjectTechnologies } from './ProjectTechnologies'
 import { iconOf, slugOf, titleOf, yearOf } from './showcase'
+import { ProjectGallery } from './ProjectGallery'
 
 interface ProjectModalProps {
   project: Project
@@ -16,12 +17,6 @@ export function ProjectModal({ project, projectIndex, projectCount, onClose, onS
   const dialog = useRef<HTMLDialogElement>(null)
   const body = useRef<HTMLDivElement>(null)
   const closing = useRef(false)
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const [prevId, setPrevId] = useState(project.id)
-  if (prevId !== project.id) {
-    setPrevId(project.id)
-    setCurrentImageIndex(0)
-  }
   
   // Collect all images for this project
   const projectImages = (
@@ -30,9 +25,6 @@ export function ProjectModal({ project, projectIndex, projectCount, onClose, onS
       : [project.imageUrl, project.loginImage, project.signupImage]
   ).filter((url): url is string => !!url)
   
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % projectImages.length)
-  }
   
   const requestClose = () => {
     if (closing.current) return
@@ -81,7 +73,9 @@ export function ProjectModal({ project, projectIndex, projectCount, onClose, onS
           <span className="grid size-10 place-items-center rounded-lg bg-tint text-accent">{createElement(iconOf(project), { 'aria-hidden': true, className: 'size-5', strokeWidth: 1.5 })}</span>
           <button type="button" autoFocus aria-label="Close project details" onClick={requestClose} className="modal-close grid size-9 place-items-center rounded-lg border border-line"><X aria-hidden="true" className="size-4" /></button>
         </div>
-        <div key={project.id} className="project-dialog-content">
+        <div key={project.id} className={`project-dialog-layout${projectImages.length ? '' : ' project-dialog-layout-text'}`}>
+          {projectImages.length > 0 && <ProjectGallery images={projectImages} title={titleOf(project)} />}
+          <div className="project-dialog-content">
           <p className="eyebrow">Project details{year !== undefined && <> · <time dateTime={String(year)} className="project-year">{year}</time></>}</p>
           <h2 id="project-modal-title" style={{ textWrap: 'wrap' }} className="w-full text-2xl font-semibold leading-snug sm:text-3xl md:text-[2rem]">{titleOf(project)}</h2>
           {project.award && (
@@ -93,30 +87,6 @@ export function ProjectModal({ project, projectIndex, projectCount, onClose, onS
             </div>
           )}
           
-          {projectImages.length > 0 && (
-            <div className="project-images-stack" onClick={nextImage}>
-              {projectImages.map((imageUrl, index) => {
-                const offset = (index - currentImageIndex + projectImages.length) % projectImages.length
-                return (
-                  <div 
-                    key={index}
-                    className={`project-image-card ${offset === 0 ? 'active' : ''}`}
-                    style={{
-                      transform: `translateX(-50%) translateY(${offset * 6}px) rotate(${offset === 0 ? 0 : offset === 1 ? 2.5 : -2.5}deg)`,
-                      zIndex: projectImages.length - offset,
-                      opacity: offset > 2 ? 0 : 1,
-                      pointerEvents: offset > 2 ? 'none' : 'auto'
-                    }}
-                  >
-                    <img 
-                      src={imageUrl} 
-                      alt={`${titleOf(project)} - Preview ${index + 1}`}
-                    />
-                  </div>
-                )
-              })}
-            </div>
-          )}
           
           <p className="text-sm leading-7 text-muted">{project.description}</p>
           {project.highlights && project.highlights.length > 0 && (
@@ -129,7 +99,7 @@ export function ProjectModal({ project, projectIndex, projectCount, onClose, onS
               </ul>
             </div>
           )}
-          <ul className="flex flex-wrap gap-2" aria-label="Technology stack">{project.stack.map((tag) => <li key={tag}><Tag>{tag}</Tag></li>)}</ul>
+          <ProjectTechnologies stack={project.stack} />
           {project.links.length > 0 && (
             <div className="flex justify-center gap-3 flex-wrap pt-2">
               {project.links.map((link) => (
@@ -149,6 +119,7 @@ export function ProjectModal({ project, projectIndex, projectCount, onClose, onS
               ))}
             </div>
           )}
+          </div>
         </div>
       </div>
       <div className="project-dialog-footer" role="group" aria-label="Project navigation">
